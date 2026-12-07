@@ -1,0 +1,308 @@
+<div class="space-y-6">
+  @if (erro()) {
+    <p-message severity="error" [text]="erro() ?? ''" />
+  }
+
+  @if (resumo(); as dados) {
+    <!-- Row 1: KPI Cards -->
+    <section
+      aria-label="Indicadores gerais"
+      class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"
+    >
+      @for (kpi of dados.kpis; track kpi.titulo) {
+        <article
+          class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5 flex items-center gap-4"
+        >
+          <div
+            class="w-11 h-11 rounded-xl bg-purple-50 text-[#7C3AED] flex items-center justify-center shrink-0"
+            aria-hidden="true"
+          >
+            <i [class]="iconeKpi(kpi.icone) + ' text-lg'"></i>
+          </div>
+
+          <div class="min-w-0">
+            <p class="text-2xl font-bold text-slate-900 leading-none">
+              {{ formatarNumero(kpi.valor) }}
+            </p>
+            <p class="text-xs text-slate-500 mt-1.5">{{ kpi.titulo }}</p>
+          </div>
+        </article>
+      }
+    </section>
+
+    <!-- Row 2: 2 Interactive Donut Charts (Optimus UI Chart / Chart.js) -->
+    <section aria-label="Distribuição de projetos e etapas" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <!-- Chart 1: Projetos por Categoria -->
+      <figure class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5">
+        <figcaption class="flex items-center gap-2 mb-5">
+          <i class="pi pi-chart-bar text-slate-400 text-sm" aria-hidden="true"></i>
+          <h2 class="text-sm font-bold text-[#7C3AED]">Projetos por Categoria</h2>
+        </figcaption>
+
+        <div class="flex flex-col sm:flex-row items-center gap-6">
+          <div class="relative w-36 h-36 shrink-0 flex items-center justify-center">
+            <p-chart
+              type="doughnut"
+              [data]="dadosGraficoCategorias()"
+              [options]="opcoesDonut"
+              width="144"
+              height="144"
+            />
+            <div
+              class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none"
+              aria-hidden="true"
+            >
+              <span class="text-lg font-bold text-slate-900 leading-none">
+                {{ formatarNumero(dados.totalProjetos) }}
+              </span>
+              <span class="text-[10px] text-slate-400 mt-1">Projetos</span>
+            </div>
+          </div>
+
+          <ul class="flex-1 w-full space-y-2.5 text-xs">
+            @for (fatia of dados.projetosPorCategoria; track fatia.rotulo) {
+              <li class="flex items-center justify-between gap-2">
+                <span class="flex items-center gap-2 text-slate-600">
+                  <span
+                    class="w-2.5 h-2.5 rounded-full shrink-0"
+                    [style.background-color]="fatia.corLegenda"
+                    aria-hidden="true"
+                  ></span>
+                  {{ fatia.rotulo }}
+                </span>
+                <span class="font-semibold text-slate-800 whitespace-nowrap">
+                  {{ formatarNumero(fatia.valor) }} ({{ formatarPercentual(fatia.percentual) }}%)
+                </span>
+              </li>
+            } @empty {
+              <li class="text-slate-400">Sem dados disponíveis.</li>
+            }
+          </ul>
+        </div>
+      </figure>
+
+      <!-- Chart 2: Etapas por Status -->
+      <figure class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5">
+        <figcaption class="flex items-center gap-2 mb-5">
+          <i class="pi pi-chart-pie text-slate-400 text-sm" aria-hidden="true"></i>
+          <h2 class="text-sm font-bold text-[#7C3AED]">Etapas por Status</h2>
+        </figcaption>
+
+        <div class="flex flex-col sm:flex-row items-center gap-6">
+          <div class="relative w-36 h-36 shrink-0 flex items-center justify-center">
+            <p-chart
+              type="doughnut"
+              [data]="dadosGraficoEtapas()"
+              [options]="opcoesDonut"
+              width="144"
+              height="144"
+            />
+            <div
+              class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none"
+              aria-hidden="true"
+            >
+              <span class="text-lg font-bold text-slate-900 leading-none">
+                {{ formatarNumero(dados.totalEtapas) }}
+              </span>
+              <span class="text-[10px] text-slate-400 mt-1">Etapas</span>
+            </div>
+          </div>
+
+          <ul class="flex-1 w-full space-y-3 text-xs">
+            @for (fatia of dados.etapasPorStatus; track fatia.rotulo) {
+              <li class="flex items-center justify-between gap-2">
+                <span class="flex items-center gap-2 text-slate-600">
+                  <span
+                    class="w-2.5 h-2.5 rounded-full shrink-0"
+                    [style.background-color]="fatia.corLegenda"
+                    aria-hidden="true"
+                  ></span>
+                  {{ fatia.rotulo }}
+                </span>
+                <span class="font-semibold text-slate-800 whitespace-nowrap">
+                  {{ formatarNumero(fatia.valor) }} ({{ formatarPercentual(fatia.percentual) }}%)
+                </span>
+              </li>
+            }
+          </ul>
+        </div>
+      </figure>
+    </section>
+
+    <!-- Row 3: Atividade Recente -->
+    <section class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+      <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-start gap-3">
+          <div
+            class="w-8 h-8 rounded-full bg-purple-50 text-[#7C3AED] flex items-center justify-center shrink-0 mt-0.5"
+            aria-hidden="true"
+          >
+            <i class="pi pi-clock text-sm"></i>
+          </div>
+          <div>
+            <h2 id="atividades-titulo" class="text-sm font-bold text-[#7C3AED]">
+              Atividade Recente
+            </h2>
+            <p class="text-[11px] text-slate-400 mt-0.5">Últimas ações realizadas no sistema</p>
+          </div>
+        </div>
+
+        <p-button
+          label="Ver todas as atividades"
+          icon="pi pi-arrow-right"
+          iconPos="right"
+          severity="secondary"
+          [outlined]="true"
+          size="small"
+          (onClick)="abrirModalAtividades()"
+        />
+      </div>
+
+      <p-table
+        [value]="atividadesRecentesResumo()"
+        styleClass="admin-datatable"
+        [tableStyle]="{ 'min-width': '42rem' }"
+      >
+        <ng-template #header>
+          <tr>
+            <th scope="col">Ação</th>
+            <th scope="col">Usuário</th>
+            <th scope="col">Detalhes</th>
+            <th scope="col">Data e Hora</th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-atividade>
+          <tr>
+            <td class="font-medium text-slate-700">
+              <div class="flex items-center gap-2 flex-wrap">
+                <p-tag
+                  [value]="atividade.tipoAcaoLabel"
+                  [severity]="severidadeAcao(atividade.tipoAcao)"
+                  [rounded]="true"
+                />
+                <span>{{ atividade.acao }}</span>
+              </div>
+            </td>
+            <td class="text-slate-600">{{ atividade.usuario }}</td>
+            <td class="text-slate-600">{{ atividade.detalhes }}</td>
+            <td class="text-slate-500 whitespace-nowrap">{{ atividade.dataHoraFormatada }}</td>
+          </tr>
+        </ng-template>
+        <ng-template #emptymessage>
+          <tr>
+            <td colspan="4" class="py-8 text-center text-slate-400">
+              Nenhuma atividade registrada até o momento.
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </section>
+  } @else if (carregando()) {
+    <div
+      role="progressbar"
+      aria-label="Carregando dados do dashboard"
+      class="bg-white rounded-2xl border border-slate-200/80 p-8 text-center text-sm text-slate-500"
+    >
+      Carregando indicadores do painel...
+    </div>
+  }
+</div>
+
+<!-- Optimus UI Dialog: Histórico Completo de Atividades (Paginado e Ordenável) -->
+<p-dialog
+  [visible]="modalAtividadesVisivel()"
+  (visibleChange)="modalAtividadesVisivel.set($event)"
+  [modal]="true"
+  [dismissableMask]="true"
+  [draggable]="false"
+  [style]="{ width: 'min(94vw, 66rem)' }"
+  header="Histórico de Atividades do Sistema"
+>
+  <div class="space-y-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <p-iconfield class="flex-1">
+        <p-inputicon class="pi pi-search" />
+        <input
+          pInputText
+          type="search"
+          [value]="termoBuscaLog()"
+          (input)="aoBuscarLog($event)"
+          placeholder="Buscar por ação, entidade, usuário ou detalhes..."
+          aria-label="Buscar atividades por ação, entidade, usuário ou detalhes"
+          class="w-full"
+        />
+      </p-iconfield>
+
+      <div class="flex items-center gap-2">
+        <p-select
+          [options]="opcoesFiltroAcao"
+          optionLabel="label"
+          optionValue="value"
+          [ngModel]="filtroTipoAcao()"
+          (ngModelChange)="filtroTipoAcao.set($event)"
+          size="small"
+          appendTo="body"
+          ariaLabel="Filtrar atividades por tipo de ação"
+        />
+
+        <p-tag
+          [value]="atividadesFiltradasModal().length + ' registros'"
+          severity="secondary"
+          [rounded]="true"
+        />
+      </div>
+    </div>
+
+    <p-table
+      [value]="atividadesFiltradasModal()"
+      [paginator]="true"
+      [rows]="5"
+      [rowsPerPageOptions]="[5, 10, 20]"
+      [showCurrentPageReport]="true"
+      currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} atividades"
+      styleClass="admin-datatable"
+      [tableStyle]="{ 'min-width': '44rem' }"
+    >
+      <ng-template #header>
+        <tr>
+          <th pSortableColumn="acao" scope="col">
+            Ação <p-sortIcon field="acao" />
+          </th>
+          <th pSortableColumn="usuario" scope="col">
+            Usuário <p-sortIcon field="usuario" />
+          </th>
+          <th pSortableColumn="detalhes" scope="col">
+            Detalhes <p-sortIcon field="detalhes" />
+          </th>
+          <th pSortableColumn="timestamp" scope="col">
+            Data e Hora <p-sortIcon field="timestamp" />
+          </th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-atividade>
+        <tr>
+          <td class="font-medium text-slate-700">
+            <div class="flex items-center gap-2 flex-wrap">
+              <p-tag
+                [value]="atividade.tipoAcaoLabel"
+                [severity]="severidadeAcao(atividade.tipoAcao)"
+                [rounded]="true"
+              />
+              <span>{{ atividade.acao }}</span>
+            </div>
+          </td>
+          <td class="text-slate-600">{{ atividade.usuario }}</td>
+          <td class="text-slate-600">{{ atividade.detalhes }}</td>
+          <td class="text-slate-500 whitespace-nowrap">{{ atividade.dataHoraFormatada }}</td>
+        </tr>
+      </ng-template>
+      <ng-template #emptymessage>
+        <tr>
+          <td colspan="4" class="py-8 text-center text-slate-400">
+            Nenhuma atividade encontrada para os filtros selecionados.
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</p-dialog>

@@ -1,0 +1,92 @@
+<header class="block border-b-[3px] border-[#5b0bc9] bg-[#fffefb] px-6 max-[800px]:px-4">
+  <nav
+    class="mx-auto flex min-h-[110px] max-w-400 items-center justify-between gap-5 py-[14px] max-[1200px]:flex-wrap max-[800px]:gap-[14px]"
+    aria-label="Navegação principal"
+  >
+    <a
+      class="block min-w-0 flex-[0_1_470px] no-underline max-[1200px]:basis-[420px] max-[700px]:mx-auto max-[700px]:w-full max-[700px]:max-w-[420px] max-[700px]:flex-none"
+      routerLink="/"
+      aria-label="TADSxandria Biblioteca — início"
+    >
+      <img class="block h-auto w-full" src="/imgs/marca-simplificada.png" alt="Tadsxandria Biblioteca" />
+    </a>
+
+    <form
+      class="flex h-[54px] max-w-[480px] flex-[1_1_300px] items-center gap-[14px] rounded-[11px] border border-[#c9c9c9] px-[14px] shadow-[0_1px_3px_#0003] max-[1200px]:order-2 max-[1200px]:max-w-none max-[700px]:w-full max-[700px]:flex-auto"
+      role="search"
+      (ngSubmit)="search()"
+    >
+      <i class="pi pi-search text-[21px]" aria-hidden="true"></i>
+      <input
+        class="w-full border-0 bg-transparent font-[inherit] text-[18px] outline-none"
+        type="search"
+        name="termos"
+        placeholder="Pesquise aqui"
+        aria-label="Pesquisar projetos"
+        [(ngModel)]="searchTerm"
+      />
+    </form>
+
+    <div
+      class="flex items-center gap-[14px] max-[1200px]:order-1 max-[700px]:w-full max-[700px]:justify-center"
+      aria-label="Controles de acessibilidade"
+    >
+      <button class="cursor-pointer border-0 bg-transparent py-[5px] font-[inherit] font-bold text-[#111]" type="button" aria-label="Diminuir tamanho do texto">A-</button>
+      <button class="cursor-pointer border-0 bg-transparent py-[5px] font-[inherit] font-bold text-[#111]" type="button" aria-label="Tamanho padrão do texto">A</button>
+      <button class="cursor-pointer border-0 bg-transparent py-[5px] font-[inherit] font-bold text-[#111]" type="button" aria-label="Aumentar tamanho do texto">A+</button>
+      <button class="cursor-pointer border-0 bg-transparent py-[5px] font-[inherit] font-bold text-[#111]" type="button" aria-label="Alternar contraste">
+        <i class="pi pi-circle-half" aria-hidden="true"></i>
+      </button>
+      <button class="cursor-pointer border-0 bg-transparent py-[5px] font-[inherit] font-bold text-[#111]" type="button" aria-label="Alternar tema">
+        <i class="pi pi-moon" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div
+      class="flex items-center gap-[14px] border-x border-[#ddd] px-5 max-[1200px]:order-1 max-[700px]:w-full max-[700px]:justify-center max-[700px]:border-x-0 max-[700px]:border-y max-[700px]:py-3"
+      aria-label="Links úteis"
+    >
+      <a class="inline-flex items-center gap-2 whitespace-nowrap text-inherit no-underline" routerLink="/pesquisa"><i class="pi pi-history text-[21px]" aria-hidden="true"></i> Recentes</a>
+      <a class="inline-flex items-center gap-2 whitespace-nowrap text-inherit no-underline" routerLink="/ajuda"><i class="pi pi-question-circle text-[21px]" aria-hidden="true"></i> Ajuda</a>
+      <a class="inline-flex items-center gap-2 whitespace-nowrap text-inherit no-underline" routerLink="/contato"><i class="pi pi-id-card text-[21px]" aria-hidden="true"></i> Contato</a>
+    </div>
+
+    @if (authService.isAuthenticated()) {
+      <div class="flex shrink-0 items-center gap-[14px] max-[1200px]:order-1 max-[700px]:w-full max-[700px]:justify-center">
+        <i class="pi pi-user text-[34px] text-[#5b0bc9]" aria-hidden="true"></i>
+        <div class="flex flex-col gap-[3px] whitespace-nowrap max-[700px]:whitespace-normal">
+          <strong class="text-[#111]">{{ authService.getUser()?.nome }}</strong>
+          @if (authService.getUser()?.perfil === 'administrador') {
+            <a class="text-xs text-[#777] no-underline" routerLink="/admin/dashboard">Acesse seu painel</a>
+          } @else {
+            <a class="text-xs text-[#777] no-underline" routerLink="/meu-perfil">Acesse seu perfil</a>
+          }
+        </div>
+        <button
+          class="inline-flex min-h-11 cursor-pointer items-center justify-center gap-[7px] whitespace-nowrap rounded-[10px] border border-[#5b0bc9] bg-white px-[13px] font-[inherit] font-semibold text-[#5b0bc9] no-underline shadow-[0_2px_3px_#0002]"
+          type="button"
+          (click)="logout()"
+        >
+          Sair
+        </button>
+      </div>
+    } @else {
+      <div class="flex shrink-0 items-center gap-[14px] max-[1200px]:order-1 max-[700px]:w-full max-[700px]:justify-center">
+        <a
+          class="inline-flex min-h-11 items-center justify-center gap-[7px] whitespace-nowrap rounded-[10px] border border-[#5b0bc9] bg-white px-[13px] font-[inherit] font-semibold text-[#5b0bc9] no-underline shadow-[0_2px_3px_#0002]"
+          routerLink="/login"
+        >
+          <i class="pi pi-sign-in" aria-hidden="true"></i>
+          Entrar
+        </a>
+        <a
+          class="inline-flex min-h-11 items-center justify-center gap-[7px] whitespace-nowrap rounded-[10px] border border-[#5b0bc9] bg-[#5700bd] px-[13px] font-[inherit] font-semibold text-white no-underline shadow-[0_2px_3px_#0002]"
+          routerLink="/cadastra-conta"
+        >
+          <i class="pi pi-plus-circle" aria-hidden="true"></i>
+          Cadastrar
+        </a>
+      </div>
+    }
+  </nav>
+</header>

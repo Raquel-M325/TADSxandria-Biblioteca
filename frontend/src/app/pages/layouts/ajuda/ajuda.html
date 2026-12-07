@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Ajuda</title>
+</head>
+<body class="bg-white">  
+    <main class="min-h-screen px-4 py-8 sm:px-6 lg:px-8">
+
+        <!-- Contêiner centralizado -->
+        <div class="mx-auto w-full max-w-5xl">
+            <!-- Migalhas de pão -->
+            <nav class="flex items-center gap-3 text-sm">
+                <a routerLink="/" class="text-gray-800 hover:text-purple-700 font-exo">
+                    Início
+                </a>
+                <span class="text-gray-500">&gt;</span>
+                <span class="font-semibold text-green-700 font-exo">
+                    Ajuda
+                </span>
+            </nav>
+
+            <!-- Cabeçalho da seção -->
+            <section class="mt-16 flex items-center gap-4">
+                <div class="flex h-[72px] w-[85px] shrink-0 items-center justify-center rounded-lg bg-[#E9DDFB]">
+                    <img
+                        src="/imgs/Pergunta.svg"
+                        alt="Interrogação" class="h-12 w-12">
+                </div>
+
+                <div>
+                    <h1 class="text-2xl font-exo font-bold text-[#510BB5] sm:text-3xl lg:text-4xl">
+                        Dúvidas frequentes
+                    </h1>
+                    <p class="font-exo mt-2 text-sm text-gray-700">
+                        Encontre rapidamente as respostas para as principais dúvidas sobre o sistema.
+                    </p>
+                    <div class="mt-3 h-[2px] w-12 bg-[#510BB5]"></div>
+                </div>
+            </section>
+            
+            <!-- Seção de perguntas frequentes -->
+            <section class="mt-10 space-y-9">
+                <details open class="group w-full overflow-hidden rounded-lg border border-[#DCC9FA]">  <!-- PRIMEIRA PERGUNTA - ABERTA -->
+                    <summary class="flex cursor-pointer list-none items-center justify-between bg-[#E9DDFB] px-4 py-3">  <!-- Cabeçalho da pergunta -->
+                        <div class="flex items-center gap-4">
+                            <img src="/imgs/CartaR.png" alt="Envelope" class="h-7 w-8 object-contain">
+                            <span class="font-exo font-semiboldtext-sm font-semibold text-[#510BB5]">
+                                Como enviar um PDS?
+                            </span>
+                        </div>
+                        <!-- Seta -->
+                        <img src="/imgs/Vroxo.png" alt="" class="h-4 w-5 object-contain transition-transform group-open:rotate-0 rotate-180">
+                    </summary>
+                    <div class="border-t border-[#DCC9FA] px-5 py-4"> <!-- Resposta -->
+
+                        <p class="font-exo text-sm leading-relaxed text-gray-700">
+                           Para submeter um PDS, acesse sua conta com o perfil de Orientador e utilize a funcionalidade de cadastro 
+                           de projeto disponível no sistema. Preencha as informações solicitadas e realize a submissão.
+                        </p>
+                    </div>
+                </details> <!--details open: faz a primeira pergunta começar aberta. details: faz a segunda pergunta começar fechada.-->
+
+                <details class="group w-full overflow-hidden rounded-lg border border-[#DCC9FA]">
+                    <!-- SEGUNDA PERGUNTA - FECHADA -->
+                    <summary class="flex cursor-pointer list-none items-center justify-between bg-white px-4 py-3">
+                        <!-- Cabeçalho da pergunta -->
+                        <div class="flex items-center gap-4">
+                            <img src="/imgs/FogueteR.png" alt="Foguete" class="h-8 w-8 object-contain">
+                            <span class="font-exo text-sm font-semibold text-[#510BB5]">
+                                Posso submeter um PDS?
+                            </span>
+                        </div>
+
+                        <!-- Seta -->
+                        <img src="/imgs/Vroxo.png" alt="" class="h-4 w-5 rotate-180 object-contain transition-transform group-open:rotate-0">
+                    </summary>
+
+                    <!-- Resposta -->
+                    <div class="border-t border-[#DCC9FA] px-5 py-4">
+                        <p class="font-exo text-sm leading-relaxed text-gray-700">
+                            A submissão de projetos no TADSXANDRIA é uma funcionalidade exclusiva
+                            dos usuários com perfil de Orientador. Caso você seja um usuário comum
+                            ou orientado, será necessário solicitar a um orientador que realize
+                            o cadastro do projeto na plataforma.
+                        </p>
+                    </div>
+                </details>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

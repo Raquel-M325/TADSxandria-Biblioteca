@@ -1,0 +1,171 @@
+<div class=" flex min-h-screen w-full gap-x-45 bg-[#FEFEF9]">
+    <div class="flex min-h-screen">
+        <app-painel-usuario
+            [paginaAtiva]="'projetos'"
+            (itemSelecionado)="aoSelecionarItem($event)"
+        />
+
+        <main class="flex-1 p-6">
+            <!-- Conteúdo da tela -->
+        </main>
+    </div>
+    <main class="flex-1 min-w-0 max-w-200 px-6 py-6">
+        <app-migalha-de-pao [caminho]="[
+        { label: 'Painel de usuário' },
+        { label: 'Gerenciar Projetos'} ]" class="font-exo2 font-bold">
+      </app-migalha-de-pao>
+        <app-caixa-central titulo="Gerenciar Projetos">
+
+            <!-- <p>Conteúdo da tela de submissão.</p> -->
+
+            <!-- <app-input inputId="titulo" label="Título" placeholder="Digite o título do projeto"/>
+            <app-input inputId="plataforma" label="Plataforma" placeholder="Digite o título do projeto"/>
+            <app-input inputId="datacriacao" label="Data de Criação" placeholder="Digite o título do projeto"/>
+            <app-input inputId="colaboradores" label="Colaboradores" placeholder="Digite o título do projeto"/>
+            <app-input inputId="orientador" label="Orientador" placeholder="Digite o título do projeto"/>
+            <app-input inputId="categoria" label="Categoria" placeholder="Digite o título do projeto"/>
+            <app-input inputId="descricao" label="Descrição" placeholder="Digite o título do projeto"/> -->
+            
+            @if (estado().tipo === 'carregando') {
+                <p>Carregando projeto...</p>
+            }
+            @else if (estado().tipo === 'erro') {
+                <p class="text-red-600">
+                    Não foi possível carregar o projeto.
+                </p>
+            }
+            @else {
+                <!-- Seu formulário atual aqui -->
+                 <form class="grid grid-cols-1 md:grid-cols-2 gap-x-9 gap-y-5"
+                 (ngSubmit)="salvarAlteracoes()">
+
+                    <!-- Título -->
+                    <div class="col-span-1 md:col-span-2">
+                        <app-input inputId="titulo" label="Título" [(valor)]="titulo" placeholder="Digite o título do projeto"/>
+                    </div>
+
+                    <!-- Plataforma -->
+                    <div>
+                        <app-input
+                            inputId="plataforma"
+                            label="Plataforma"
+                            [obrigatorio]="true"
+                            [(valor)]="plataforma"
+                            tipoCampo="select"
+                            [opcoes]="plataformas"
+                            placeholder="Selecione uma plataforma"
+                        />
+                    </div>
+
+                    <!-- Data de criação -->
+                    <div>
+                        <app-input inputId="datacriacao" label="Data de criação" [(valor)]="dataCriacao" tipoCampo="date" placeholder="DD/MM/AAAA"/>
+                    </div>
+
+                    <!-- Colaboradores -->
+                    <div class="col-span-1 md:col-span-2">
+                        <app-input
+                            inputId="colaboradores"
+                            label="Colaboradores"
+                            [(valor)]="colaboradores"
+                            tipoCampo="select"
+                            [multiplo]="true"
+                            [opcoes]="colaboradoresOpcoes"
+                            placeholder="Selecione os colaboradores"
+                        />
+                    </div>
+
+                    <!-- Orientador -->
+                    <!-- <div>
+                        <app-input
+                            inputId="orientador"
+                            label="Orientador"
+                            [(valor)]="orientador"
+                            tipoCampo="select"
+                            [opcoes]="orientadoresOpcoes"
+                            placeholder="Selecione o orientador"
+                        />
+                    </div> -->
+
+                    <!-- Categoria -->
+                    <div>
+                        <app-input
+                            inputId="categoria"
+                            label="Categoria principal"
+                            [obrigatorio]="true"
+                            [(valor)]="categoria"
+                            tipoCampo="select"
+                            [opcoes]="categorias"
+                            placeholder="Selecione uma categoria"
+                        />
+                        <!-- @if (erros().categoria_principal_id) {
+                            <p class="text-red-600 text-sm mt-1">
+                                {{ erros().categoria_principal_id }}
+                            </p>
+                        } -->
+                    </div>
+
+                    <!-- Descrição -->
+                    <div class="col-span-1 md:col-span-2">
+                        <app-input inputId="descricao" label="Descrição" [(valor)]="descricao" placeholder="Descrição do projeto"/>
+                    </div>
+
+
+                    <!-- Resumo -->
+                    <div>
+                        <app-input
+                            inputId="logotipo"
+                            label="Logotipo"
+                            tipoCampo="img"
+                            formatosAceitos="image/*"
+                            [(valor)]="logotipo"
+                            placeholder="Selecione uma imagem"
+                        />
+                        @if (logotipoAtual()) {
+                        <div class="mt-2">
+                            <p class="text-sm font-semibold mb-2">Logotipo atual</p>
+                            <img
+                                [src]="logotipoAtual()!"
+                                alt="Logotipo atual do projeto"
+                                class="w-24 h-24 object-contain rounded"
+                            />
+                    </div>
+    }
+                    </div>
+
+                    <!-- Resumo -->
+                    <div>
+                        <app-input
+                            inputId="resumo"
+                            label="Resumo"
+                            [(valor)]="resumo"
+                            placeholder="Escreva o resumo do projeto"
+                        />
+                    </div>
+
+                    <!-- Botões -->
+                    <div class="col-span-1 md:col-span-2 flex justify-between items-center mt-10 mb-3">
+
+                        <app-cancelar></app-cancelar>
+
+                        <app-avancar-etapa [projetoId]="projetoId"
+                        [etapaId]="proximaEtapaId()!"
+                        />
+
+                        <app-salvar-alteracoes
+                        [carregando]="carregando()"
+                        [sucesso]="sucesso()"
+                        />
+
+                    </div>
+
+                </form>
+            }
+            
+
+        </app-caixa-central>
+    </main>
+</div>
+
+
+<script src="https://cdn.tailwindcss.com"></script>

@@ -1,0 +1,185 @@
+
+<div class="flex min-h-screen w-full gap-x-45 bg-[#FEFEF9]">
+    <div class="flex min-h-screen">
+        <app-painel-usuario
+            [paginaAtiva]="'submissoes'"
+            (itemSelecionado)="aoSelecionarItem($event)"
+        />
+    </div>
+
+    <main class="flex-1 min-w-0 max-w-200 px-6 py-6">
+        <app-migalha-de-pao
+            [caminho]="[
+                { label: 'Painel de usuário' },
+                { label: 'Submissões' }
+            ]"
+            class="font-exo2 font-bold">
+        </app-migalha-de-pao>
+
+        <app-caixa-central titulo="Submissão de projeto">
+
+            <form
+                (ngSubmit)="submeter()"
+                class="grid grid-cols-1 md:grid-cols-2 gap-x-9 gap-y-5">
+
+                <!-- Título -->
+                <div class="col-span-1 md:col-span-2">
+                    <app-input
+                        inputId="titulo"
+                        label="Título"
+                        [obrigatorio]="true"
+                        [(valor)]="titulo"
+                        placeholder="Digite o título do projeto"
+                    />
+                    @if (erros().titulo) {
+                        <p class="text-red-600 text-sm mt-1">
+                            {{ erros().titulo }}
+                        </p>
+                    }
+                </div>
+
+                <!-- Plataforma -->
+                <div>
+                    <app-input
+                        inputId="plataforma"
+                        label="Plataforma"
+                        [obrigatorio]="true"
+                        [(valor)]="plataforma"
+                        tipoCampo="select"
+                        [opcoes]="plataformas()"
+                        placeholder="Selecione uma plataforma"
+                    />
+                </div>
+
+                <!-- Data de criação -->
+                <!-- <div>
+                    <app-input
+                        inputId="datacriacao"
+                        label="Data de criação"
+                        [obrigatorio]="true"
+                        [(valor)]="datacriacao"
+                        tipoCampo="date"
+                        placeholder="DD/MM/AAAA"
+                    />
+                </div> -->
+
+                <!-- Colaboradores -->
+                <div class="col-span-1 md:col-span-2">
+                    <app-input
+                        inputId="colaboradores"
+                        label="Colaboradores"
+                        [obrigatorio]="true"
+                        [multiplo]="true"
+                        tipoCampo="select"
+                        [opcoes]="colaboradoresDisponiveis()"
+                        [(valor)]="colaboradores"
+                        placeholder="Selecione os colaboradores"
+                    />
+                </div>
+
+                <!-- Orientador -->
+                <!-- <div>
+                    <app-input
+                        inputId="orientador"
+                        label="Orientador"
+                        [obrigatorio]="true"
+                        [(valor)]="orientador"
+                        placeholder="Digite o nome do orientador"
+                    />
+                </div> -->
+
+                <!-- Categoria -->
+                <div>
+                    <app-input
+                        inputId="categoria"
+                        label="Categoria principal"
+                        [obrigatorio]="true"
+                        [(valor)]="categoria"
+                        tipoCampo="select"
+                        [opcoes]="categorias()"
+                        placeholder="Selecione uma categoria"
+                    />
+                    @if (erros().categoria_principal_id) {
+                        <p class="text-red-600 text-sm mt-1">
+                            {{ erros().categoria_principal_id }}
+                        </p>
+                    }
+                </div>
+
+                <!-- Descrição -->
+                <div class="col-span-1 md:col-span-2">
+                    <app-input
+                        inputId="descricao"
+                        label="Descrição"
+                        [obrigatorio]="true"
+                        [(valor)]="descricao"
+                        placeholder="Descrição do projeto"
+                    />
+                    @if (erros().descricao) {
+                        <p class="text-red-600 text-sm mt-1">
+                            {{ erros().descricao }}
+                        </p>
+                    }
+                </div>
+
+                <!-- Resumo -->
+                <div class="col-span-1 md:col-span-2">
+                    <app-input
+                        inputId="resumo"
+                        label="Resumo"
+                        [obrigatorio]="true"
+                        [(valor)]="resumo"
+                        placeholder="Apresente brevemente o projeto"
+                    />
+                    @if (erros().resumo) {
+                        <p class="text-red-600 text-sm mt-1">
+                            {{ erros().resumo }}
+                        </p>
+                    }
+                </div>
+
+                <!-- Erro geral -->
+                @if (erroServidor()) {
+                    <div class="col-span-1 md:col-span-2">
+                        <p class="text-red-600 text-sm">
+                            {{ erroServidor() }}
+                        </p>
+                    </div>
+                }
+
+                <!-- Carregamento -->
+                @if (carregando()) {
+                    <div class="col-span-1 md:col-span-2">
+                        <p class="text-gray-600 text-sm">
+                            Cadastrando projeto...
+                        </p>
+                    </div>
+                }
+
+                <!-- Sucesso -->
+                @if (enviado()) {
+                    <div class="col-span-1 md:col-span-2">
+                        <p class="text-green-700 text-sm">
+                            Projeto cadastrado com sucesso!
+                        </p>
+                    </div>
+                }
+
+                <!-- Botões -->
+                <div class="col-span-1 md:col-span-2 flex justify-between items-center mt-10 mb-3">
+
+                    <app-cancelar
+                        (aoCancelar)="limparCampos()">
+                    </app-cancelar>
+
+                    <app-submeter-projeto
+                        [sucesso]="enviado()"
+                        [carregando]="carregando()">
+                    </app-submeter-projeto>
+
+                </div>
+
+            </form>
+        </app-caixa-central>
+    </main>
+</div>

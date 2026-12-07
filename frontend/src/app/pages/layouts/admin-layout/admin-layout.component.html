@@ -1,0 +1,190 @@
+<a href="#main-content" class="skip-link visually-hidden">
+  Pular para o conteúdo principal
+</a>
+
+<!-- Notificações e confirmações globais do Optimus UI -->
+<p-toast position="top-right" />
+<p-confirmdialog />
+
+<!-- Drawer Mobile (Optimus UI) -->
+<p-drawer
+  [visible]="sidebarMobileAberta()"
+  (visibleChange)="aoAlterarDrawerMobile($event)"
+  position="left"
+  [showCloseIcon]="false"
+  styleClass="admin-mobile-drawer lg:hidden"
+  ariaCloseLabel="Fechar menu lateral"
+>
+  <ng-template #headless>
+    <div class="flex flex-col justify-between h-full bg-[#1E0F3E] text-white">
+      <div>
+        <div class="flex flex-col items-center justify-center pt-7 pb-6 px-4">
+          <div
+            class="w-16 h-16 rounded-full overflow-hidden shadow-lg shadow-purple-950/50 ring-4 ring-white/10 mb-3"
+          >
+            <img
+              src="logo-tadsxandria.png"
+              alt="Logotipo TADSxandria"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <span class="text-sm font-bold tracking-wider uppercase text-white">TADSXANDRIA</span>
+          <span class="text-[11px] text-purple-300/75 mt-0.5">Biblioteca</span>
+        </div>
+
+        <nav aria-label="Menu mobile" class="px-3 mt-2">
+          <ul class="space-y-1.5">
+            @for (item of itensMenu; track item.rota) {
+              <li>
+                <a
+                  [routerLink]="item.rota"
+                  routerLinkActive="bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] text-white shadow-md shadow-purple-950/40"
+                  [routerLinkActiveOptions]="{ exact: item.exato ?? false }"
+                  ariaCurrentWhenActive="page"
+                  class="admin-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13px] font-medium text-purple-100/80 hover:text-white hover:bg-white/10 transition-colors"
+                >
+                  <i [class]="item.icone + ' text-sm shrink-0'" aria-hidden="true"></i>
+                  <span class="leading-tight">{{ item.rotulo }}</span>
+                </a>
+              </li>
+            }
+          </ul>
+        </nav>
+      </div>
+
+      <div class="p-3 mb-2">
+        <button
+          type="button"
+          (click)="sair()"
+          class="w-full text-left cursor-pointer flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13px] font-medium text-purple-200/75 hover:text-white hover:bg-white/10 transition-colors"
+        >
+          <i class="pi pi-sign-out text-sm shrink-0" aria-hidden="true"></i>
+          <span>Sair</span>
+        </button>
+      </div>
+    </div>
+  </ng-template>
+</p-drawer>
+
+<div class="min-h-screen flex">
+  <!-- Sidebar Desktop -->
+  <aside
+    id="admin-sidebar"
+    aria-label="Menu lateral"
+    [class]="
+      'hidden lg:flex flex-col justify-between bg-[#1E0F3E] text-white transition-all duration-200 ease-in-out shrink-0 ' +
+      (sidebarDesktopVisivel()
+        ? 'w-64 opacity-100 visible'
+        : 'w-0 overflow-hidden opacity-0 invisible')
+    "
+  >
+    <div>
+      <!-- Logo -->
+      <div class="flex flex-col items-center justify-center pt-7 pb-6 px-4">
+        <div
+          class="w-16 h-16 rounded-full overflow-hidden shadow-lg shadow-purple-950/50 ring-4 ring-white/10 mb-3"
+        >
+          <img
+            src="logo-tadsxandria.png"
+            alt="Logotipo TADSxandria"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <span class="text-sm font-bold tracking-wider uppercase text-white">TADSXANDRIA</span>
+        <span class="text-[11px] text-purple-300/75 mt-0.5">Biblioteca</span>
+      </div>
+
+      <!-- Menu -->
+      <nav aria-label="Principal" class="px-3 mt-2">
+        <ul class="space-y-1.5">
+          @for (item of itensMenu; track item.rota) {
+            <li>
+              <a
+                [routerLink]="item.rota"
+                routerLinkActive="bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] text-white shadow-md shadow-purple-950/40"
+                [routerLinkActiveOptions]="{ exact: item.exato ?? false }"
+                ariaCurrentWhenActive="page"
+                class="admin-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13px] font-medium text-purple-100/80 hover:text-white hover:bg-white/10 transition-colors"
+              >
+                <i [class]="item.icone + ' text-sm shrink-0'" aria-hidden="true"></i>
+                <span class="leading-tight">{{ item.rotulo }}</span>
+              </a>
+            </li>
+          }
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Sair -->
+    <div class="p-3 mb-2">
+      <button
+        type="button"
+        (click)="sair()"
+        class="w-full text-left cursor-pointer flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13px] font-medium text-purple-200/75 hover:text-white hover:bg-white/10 transition-colors"
+      >
+        <i class="pi pi-sign-out text-sm shrink-0" aria-hidden="true"></i>
+        <span>Sair</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Wrapper -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Topbar -->
+    <header
+      class="h-16 bg-white border-b border-slate-200/80 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-20"
+    >
+      <div class="flex items-center gap-2">
+        <p-button
+          icon="pi pi-bars"
+          [text]="true"
+          [rounded]="true"
+          severity="secondary"
+          styleClass="lg:!hidden"
+          (onClick)="alternarSidebarMobile()"
+          [ariaLabel]="sidebarMobileAberta() ? 'Fechar menu lateral' : 'Abrir menu lateral'"
+        />
+
+        <p-button
+          icon="pi pi-bars"
+          [text]="true"
+          [rounded]="true"
+          severity="secondary"
+          styleClass="!hidden lg:!inline-flex"
+          (onClick)="alternarSidebarDesktop()"
+          [ariaLabel]="sidebarDesktopVisivel() ? 'Recolher menu lateral' : 'Expandir menu lateral'"
+        />
+
+        <h1 class="text-base sm:text-lg font-bold text-[#7C3AED] tracking-tight">
+          Painel Administrativo
+        </h1>
+      </div>
+
+      <button
+        type="button"
+        class="flex items-center gap-2.5 py-1.5 px-2 rounded-xl hover:bg-slate-50 transition-colors cursor-pointer"
+        aria-label="Perfil do Administrador"
+      >
+        <div
+          class="w-8 h-8 rounded-full bg-[#4C1D95] text-white flex items-center justify-center shrink-0"
+          aria-hidden="true"
+        >
+          <i class="pi pi-user text-xs"></i>
+        </div>
+        <span class="hidden sm:inline text-xs font-medium text-slate-700">
+          {{ authService.getUser()?.nome || authService.getUser()?.email || 'Administrador' }}
+        </span>
+        <i class="pi pi-chevron-down text-[10px] text-slate-400" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <!-- Content -->
+    <main
+      id="main-content"
+      tabindex="-1"
+      class="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto"
+    >
+      <router-outlet />
+    </main>
+  </div>
+</div>

@@ -1,0 +1,222 @@
+<div class="space-y-5">
+  @if (mensagemErro()) {
+    <p-message severity="error" [text]="mensagemErro() ?? ''" />
+  }
+
+  <!-- Row 1: KPI Card -->
+  <section aria-label="Resumo de tecnologias" class="max-w-xs">
+    <div
+      class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5 flex items-center justify-between gap-4"
+    >
+      <div>
+        <p class="text-[11px] font-semibold tracking-wider uppercase text-slate-500">
+          TOTAL DE TECNOLOGIAS
+        </p>
+        <p class="text-2xl font-bold text-slate-900 mt-1.5">{{ totalTecnologias() }}</p>
+      </div>
+      <div
+        class="w-11 h-11 rounded-xl bg-purple-50 text-[#7C3AED] flex items-center justify-center shrink-0"
+        aria-hidden="true"
+      >
+        <i class="pi pi-code text-lg"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- Row 2: Search & Action Bar -->
+  <section class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-4 sm:p-5">
+    <div class="flex flex-col md:flex-row items-stretch md:items-center gap-3">
+      <p-iconfield class="flex-1">
+        <p-inputicon class="pi pi-search" />
+        <input
+          pInputText
+          type="search"
+          [value]="termoBusca()"
+          (input)="aoBuscar($event)"
+          placeholder="Buscar tecnologia por nome..."
+          aria-label="Buscar tecnologia por nome"
+          class="w-full"
+        />
+      </p-iconfield>
+
+      <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+        <p-button
+          label="Exportar CSV"
+          icon="pi pi-download"
+          severity="secondary"
+          [outlined]="true"
+          size="small"
+          (onClick)="exportarCsvTecnologias()"
+        />
+        <p-button
+          label="Nova Tecnologia"
+          icon="pi pi-plus"
+          size="small"
+          (onClick)="abrirModalCriacao()"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Row 3: Technologies Table Card (Optimus UI Table) -->
+  <section class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+    <div class="p-5 flex items-center gap-2.5 flex-wrap">
+      <h2 id="tecnologias-titulo" class="text-sm font-bold text-slate-900">
+        Tecnologias Cadastradas
+      </h2>
+      <p-tag
+        [value]="tecnologiasFiltradas().length + ' encontradas'"
+        severity="secondary"
+        [rounded]="true"
+      />
+    </div>
+
+    <p-table
+      [value]="tecnologiasFiltradas()"
+      [loading]="carregando()"
+      [paginator]="true"
+      [rows]="10"
+      [rowsPerPageOptions]="[10, 20, 50]"
+      [showCurrentPageReport]="true"
+      currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} tecnologias"
+      styleClass="admin-datatable"
+      [tableStyle]="{ 'min-width': '42rem' }"
+    >
+      <ng-template #header>
+        <tr>
+          <th scope="col" class="w-16">Ícone</th>
+          <th pSortableColumn="nome" scope="col">
+            Nome da Tecnologia <p-sortIcon field="nome" />
+          </th>
+          <th pSortableColumn="etapas_associadas" scope="col" class="text-center">
+            Etapas Associadas <p-sortIcon field="etapas_associadas" />
+          </th>
+          <th scope="col" class="text-right">Ações</th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-tec>
+        <tr>
+          <td>
+            @if (iconeDisponivel(tec)) {
+              <img
+                [src]="tec.icone"
+                [alt]="'Ícone de ' + tec.nome"
+                (error)="aoFalharCarregamentoIcone(tec.id)"
+                class="w-9 h-9 rounded-xl object-contain border border-slate-200 bg-slate-50 p-1"
+              />
+            } @else {
+              <div
+                [class]="
+                  'w-9 h-9 rounded-xl border flex items-center justify-center font-bold text-xs ' +
+                  estiloBadgeIcone(tec.id)
+                "
+                aria-hidden="true"
+              >
+                {{ siglaTecnologia(tec.nome) }}
+              </div>
+            }
+          </td>
+          <td>
+            <p class="font-semibold text-slate-900">{{ tec.nome }}</p>
+            <p class="text-[11px] text-slate-400">ID: #{{ tec.id }}</p>
+          </td>
+          <td class="text-center">
+            <span
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-50 text-[#7C3AED] font-semibold text-[11px]"
+            >
+              <i class="pi pi-box text-[10px]" aria-hidden="true"></i>
+              {{ tec.etapas_associadas ?? 0 }}
+              {{ (tec.etapas_associadas ?? 0) === 1 ? 'etapa' : 'etapas' }}
+            </span>
+          </td>
+          <td>
+            <div class="flex items-center justify-end gap-1.5">
+              <p-button
+                icon="pi pi-pencil"
+                severity="secondary"
+                [outlined]="true"
+                size="small"
+                (onClick)="abrirModalEdicao(tec)"
+                [ariaLabel]="'Editar tecnologia ' + tec.nome"
+              />
+              <p-button
+                icon="pi pi-trash"
+                severity="danger"
+                [outlined]="true"
+                size="small"
+                (onClick)="confirmarExclusao(tec)"
+                [ariaLabel]="'Excluir tecnologia ' + tec.nome"
+              />
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template #emptymessage>
+        <tr>
+          <td colspan="4" class="py-8 text-center text-slate-400">
+            Nenhuma tecnologia encontrada.
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </section>
+</div>
+
+<!-- Optimus UI Dialog: Criar / Editar Tecnologia -->
+<p-dialog
+  [visible]="modalFormularioVisivel()"
+  (visibleChange)="modalFormularioVisivel.set($event)"
+  [modal]="true"
+  [dismissableMask]="true"
+  [draggable]="false"
+  [style]="{ width: 'min(92vw, 30rem)' }"
+  [header]="tecnologiaEmEdicao() ? 'Editar Tecnologia' : 'Nova Tecnologia'"
+>
+  <form (submit)="salvarTecnologia($event)" class="space-y-4">
+    @if (erroFormulario()) {
+      <p-message severity="error" [text]="erroFormulario() ?? ''" />
+    }
+
+    <div class="space-y-3">
+      <div>
+        <label for="tecnologia-nome" class="block text-xs font-semibold text-slate-700 mb-1">
+          Nome da tecnologia *
+        </label>
+        <input
+          pInputText
+          id="tecnologia-nome"
+          type="text"
+          required
+          [value]="formNome()"
+          (input)="aoAlterarNome($event)"
+          class="w-full"
+        />
+      </div>
+
+      <div>
+        <label for="tecnologia-icone" class="block text-xs font-semibold text-slate-700 mb-1">
+          Ícone (imagem)
+        </label>
+        <input
+          id="tecnologia-icone"
+          type="file"
+          accept="image/*"
+          (change)="aoSelecionarArquivo($event)"
+          class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-purple-50 file:text-[#7C3AED] hover:file:bg-purple-100"
+        />
+      </div>
+    </div>
+
+    <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+      <p-button
+        type="button"
+        label="Cancelar"
+        severity="secondary"
+        [outlined]="true"
+        size="small"
+        (onClick)="modalFormularioVisivel.set(false)"
+      />
+      <p-button type="submit" label="Salvar" size="small" />
+    </div>
+  </form>
+</p-dialog>

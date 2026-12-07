@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato - TADSXANDRIA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-white">
+    <main class="min-h-screen px-4 py-8 sm:px-6 lg:px-8">
+
+        <div class="mx-auto w-full max-w-6xl">
+
+            <!-- Breadcrumb -->
+            <nav class="flex items-center gap-3 text-sm">
+                <a routerLink="/" class="text-gray-800 hover:text-purple-700 font-exo">Início</a>
+                <span class="text-gray-500">&gt;</span>
+                <span class="font-semibold text-green-700 font-exo">Contato</span>
+            </nav>
+
+            <!-- Cabeçalho da página -->
+            <section class="mt-6">
+                <h1 class="text-3xl font-exo font-bold text-[#510BB5] sm:text-4xl">
+                    Fale com nossa equipe!
+                </h1>
+                <p class="font-exo mt-2 text-sm text-gray-800">
+                    Possui outras dúvidas? Problemas? Sugestões de melhoria?Envie uma mensagem para nossa equipe!
+                </p>
+            </section>
+
+            <!-- Card principal de contato -->
+            <section class="min-h-screen px-8 py-4 sm:px-6 lg:px-2">
+
+                <!-- BORDA EXTERNA ENVOLVENDO OS DOIS CARDS -->
+                <div class="rounded-[10px] border border-[#C8C8C8] p-4 sm:p-5">
+
+                    <div class="grid grid-cols-1 gap-8 lg:grid-cols-[1.5fr_1fr]">
+
+                        <!-- FORMULÁRIO -->
+                        <div>
+
+                            <h2 class="text-2xl font-exo font-bold text-[#8B16E9]">
+                                Contato
+                            </h2>
+
+                            <p class="font-exo mb-5 text-sm text-gray-700">
+                                Preencha os dados e envie sua mensagem.
+                            </p>
+                            
+                            <form class="space-y-4" (ngSubmit)="enviarFormulario()" novalidate>
+
+                                <!-- Nome -->
+                                <div>
+                                    <label class="font-exo mb-2 block text-sm font-medium">
+                                        Nome<span class="text-red-500">*</span>
+                                    </label>
+
+                                    <div class="relative">
+                                        <img src="/imgs/UsuarioP.png" alt=""
+                                            class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2">
+
+                                        <input
+                                            type="text"
+                                            name="nome"
+                                            [(ngModel)]="nome"
+                                            placeholder="Digite seu nome..."
+                                            class="font-exo w-full rounded-md border border-gray-300 py-2 pl-10 pr-3 text-sm outline-none focus:border-purple-600"
+                                            [class.border-red-500]="erroEnvio() && !nome.trim()">
+                                    </div>
+
+                                    @if (erroEnvio() && !nome.trim()) {
+                                        <p class="mt-1 text-xs text-red-500">Informe seu nome.</p>
+                                    }
+                                </div>
+
+                                <!-- Email -->
+                                <div>
+                                    <label class="font-exo mb-2 block text-sm font-medium">
+                                        Email<span class="text-red-500">*</span>
+                                    </label>
+
+                                    <div class="relative">
+                                        <img src="/imgs/CartaP.png" alt=""
+                                            class="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2">
+
+                                        <input
+                                            type="email"
+                                            name="email"
+                                            [(ngModel)]="email"
+                                            placeholder="Digite seu email..."
+                                            class="font-exo w-full rounded-md border border-gray-300 py-2 pl-10 pr-3 text-sm outline-none focus:border-purple-600"
+                                            [class.border-red-500]="erroEnvio() && !emailValido()">
+                                    </div>
+
+                                    <p class="font-exo mt-1 text-xs text-gray-400">
+                                        Digite seu email completo. Ex: fulano01@email.com
+                                    </p>
+
+                                    @if (erroEnvio() && !emailValido()) {
+                                        <p class="mt-1 text-xs text-red-500">Informe um e-mail válido.</p>
+                                    }
+                                </div>
+
+                                <!-- Assunto -->
+                                <div>
+                                    <label class="font-exo mb-2 block text-sm font-medium">
+                                        Assunto<span class="text-red-500">*</span>
+                                    </label>
+
+                                    <div class="relative">
+                                        <img src="/imgs/AssuntoP.png" alt=""
+                                            class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2">
+
+                                        <select
+                                            name="assunto"
+                                            [(ngModel)]="assunto"
+                                            class="w-full appearance-none rounded-md border border-gray-300 bg-white py-2 pl-10 pr-9 text-sm text-gray-400 outline-none focus:border-purple-600"
+                                            [class.border-red-500]="erroEnvio() && !assunto">
+
+                                            <option value="" disabled>Selecione uma opção...</option>
+                                            <option value="Dúvidas">Dúvidas</option>
+                                            <option value="Problemas">Problemas</option>
+                                            <option value="Sugestões">Sugestões</option>
+                                            <option value="Outros">Outros</option>
+                                        </select>
+
+                                        <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-600">
+                                            ﹀
+                                        </span>
+                                    </div>
+
+                                    <p class="font-exo mt-1 text-xs text-gray-400">
+                                        Selecione o assunto da sua mensagem.
+                                    </p>
+
+                                    @if (erroEnvio() && !assunto) {
+                                        <p class="mt-1 text-xs text-red-500">Selecione um assunto.</p>
+                                    }
+                                </div>
+
+                                <!-- Mensagem -->
+                                <div>
+                                    <label class="font-exo mb-2 block text-sm font-medium">
+                                        Mensagem<span class="text-red-500">*</span>
+                                    </label>
+
+                                    <div class="relative">
+                                        <img src="/imgs/ChatP.png" alt=""
+                                            class="absolute left-3 top-3 h-5 w-5">
+
+                                        <textarea
+                                            name="mensagem"
+                                            [(ngModel)]="mensagem"
+                                            rows="4"
+                                            placeholder="Digite a sua mensagem..."
+                                            class="font-exo w-full resize-y rounded-md border border-gray-300 py-2 pl-10 pr-3 text-sm outline-none focus:border-purple-600"
+                                            [class.border-red-500]="erroEnvio() && !mensagem.trim()"></textarea>
+                                    </div>
+
+                                    @if (erroEnvio() && !mensagem.trim()) {
+                                        <p class="mt-1 text-xs text-red-500">Digite sua mensagem.</p>
+                                    }
+                                </div>
+
+                                <!-- Retorno da validação -->
+                                @if (erroEnvio()) {
+                                    <p class="rounded-md bg-red-100 p-3 text-sm text-red-700">
+                                        Verifique os campos destacados antes de enviar.
+                                    </p>
+                                }
+
+                                @if (enviado()) {
+                                    <p class="rounded-md bg-green-100 p-3 text-sm text-green-700">
+                                        Formulário preenchido com sucesso!
+                                    </p>
+                                }
+
+                                <!-- Botão enviar -->
+                                <button type="submit"
+                                    class="font-exo flex w-full items-center justify-center gap-2 rounded-md bg-[#64B532] py-2.5 font-semibold text-white transition hover:bg-[#54a326]">
+
+                                    <span>➤</span>
+                                    ENVIAR
+
+                                </button>
+
+                            </form>
+                        </div>
+
+                        <!-- PAINEL DE INFORMAÇÕES -->
+                        <aside class="rounded-lg border border-[#E5D9F7] bg-[#F8F4FD] p-5 w-96">
+
+                            <!-- Título informações -->
+                            <div class="mb-6 flex items-center gap-3">
+
+                                <div class="flex h-12 w-10 items-center justify-center rounded-full border border-[#DCC9FA] bg-[#E9DDFB]">
+                                    <img src="/imgs/FoneR.png" alt="Atendimento" class="h-8 w-8">
+                                </div>
+
+                                <div>
+                                    <h3 class="font-exo text-3xl font-bold text-[#7B16E5]">
+                                        Informações
+                                    </h3>
+
+                                    <p class="font-exo text-xs text-gray-400">
+                                        Como podemos te ajudar
+                                    </p>
+                                </div>
+
+                            </div>
+
+                            <!-- E-mail -->
+                            <div class="flex items-center gap-3 border-t border-gray-200 py-4">
+
+                                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#DCC9FA] bg-[#E9DDFB]">
+                                    <img src="/imgs/CartaR.png" alt="" class="h-6 w-6">
+                                </div>
+
+                                <div class="min-w-0">
+                                    <h4 class="font-exo text-xs font-semibold text-[#7B16E5]">
+                                        E-mail
+                                    </h4>
+
+                                    <p class="font-exo mt-1 break-all text-sm text-gray-800">
+                                        tadsxandria@hotmail.com
+                                    </p>
+                                </div>
+
+                            </div>
+
+                            <!-- Telefone -->
+                            <div class="flex items-center gap-3 border-t border-gray-200 py-4">
+
+                                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#DCC9FA] bg-[#E9DDFB]">
+                                    <img src="/imgs/TelefoneR.png" alt="" class="h-6 w-6">
+                                </div>
+
+                                <div>
+                                    <h4 class="font-exo text-xs font-semibold text-[#7B16E5]">
+                                        Telefone
+                                    </h4>
+
+                                    <p class="font-exo mt-1 text-sm text-gray-800">
+                                        (84) 99999-9999
+                                    </p>
+                                </div>
+
+                            </div>
+
+                            <!-- Horário de atendimento -->
+                            <div class="flex items-center gap-3 border-t border-gray-200 py-4">
+
+                                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#DCC9FA] bg-[#E9DDFB]">
+                                    <img src="/imgs/RelogioRoxo.png" alt="" class="h-6 w-6">
+                                </div>
+
+                                <div>
+                                    <h4 class="font-exo text-xs font-semibold text-[#7B16E5]">
+                                        Horário de atendimento
+                                    </h4>
+
+                                    <p class="font-exo mt-2 text-xs text-gray-800">
+                                        Segunda a Sexta
+                                    </p>
+
+                                    <p class="font-exo mt-2 text-xs text-gray-800">
+                                        7:00 às 18:00
+                                    </p>
+                                </div>
+
+                            </div>
+
+                            <!-- Atendimento seguro -->
+                            <div class="flex items-start gap-3 rounded-lg border border-[#DCC9FA] bg-[#E9DDFB] p-4">
+
+                                <div class="flex h-8 w-8 shrink-0 items-center justify-center">
+                                    <img src="/imgs/EscudoR.png" alt="" class="h-6 w-6">
+                                </div>
+
+                                <div>
+                                    <h4 class="font-exo text-xs font-semibold text-[#7B16E5]">
+                                        Atendimento seguro
+                                    </h4>
+
+                                    <p class="font-exo mt-2 text-xs text-gray-500">
+                                        Sua mensagem é importante para nós. <br>Respeitamos sua privacidade.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                        </aside>
+
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

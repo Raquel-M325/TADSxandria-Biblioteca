@@ -1,0 +1,158 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,100..900;1,100..900&display=swap');
+@import 'tailwindcss';
+@import '@openng/optimus-ui-tailwindcss';
+@import '@openng/icons/openng-icons.css';
+
+@font-face {
+  font-family: 'Orbitron';
+  src: url('/fonts/orbitron/Orbitron-VariableFont_wght.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Exo';
+  src: url('/fonts/exo/Exo-VariableFont_wght.ttf') format('truetype');
+}
+
+@theme {
+  --font-orbitron: 'Orbitron', sans-serif;
+  --font-exo: 'Exo', sans-serif;
+}
+
+/* Paleta extraída do protótipo. */
+@theme static {
+  --font-sans: 'Exo 2', ui-sans-serif, system-ui, sans-serif;
+
+  --color-surface: #fffffb;
+  --color-ink: #41076a;
+  --color-muted: #666666;
+  --color-line: #999999;
+  --color-chip: #ececec;
+  --color-success: #63b536;
+  --color-danger: #ff0000;
+  --color-alert: #f44336;
+  --color-danger-soft: #fcc7c3;
+  --color-positive: #00a31e;
+  --color-positive-soft: #cff0d5;
+  --color-info: #00a2bf;
+  --color-info-soft: #c9eaeb;
+  --color-primary-soft: #d5c9eb;
+  --color-gold: #e0b300;
+  --color-confirm: #2aa225;
+  --color-cancel: #f4271c;
+  --color-lilac: #e8bdfe;
+  --color-violet: #8a00fc;
+  --color-panel: #eff4ec;
+  --color-divider: #cccccc;
+  --color-night: #242938;
+
+  /* Roxo: 500 = títulos e favoritos, 600 = botões e destaques */
+  --color-primary-50: color-mix(in oklab, var(--color-primary-500) 6%, white);
+  --color-primary-100: color-mix(in oklab, var(--color-primary-500) 12%, white);
+  --color-primary-200: color-mix(in oklab, var(--color-primary-500) 25%, white);
+  --color-primary-300: color-mix(in oklab, var(--color-primary-500) 45%, white);
+  --color-primary-400: color-mix(in oklab, var(--color-primary-500) 70%, white);
+  --color-primary-500: #5e0dd3;
+  --color-primary-600: #510bb5;
+  --color-primary-700: color-mix(in oklab, var(--color-primary-600) 80%, black);
+  --color-primary-800: color-mix(in oklab, var(--color-primary-600) 60%, black);
+  --color-primary-900: color-mix(in oklab, var(--color-primary-600) 40%, black);
+  --color-primary-950: color-mix(in oklab, var(--color-primary-600) 25%, black);
+
+  /* Verde: 500 = "Pesquisa" e "Ver detalhes" */
+  --color-secondary-50: color-mix(in oklab, var(--color-secondary-500) 6%, white);
+  --color-secondary-100: color-mix(in oklab, var(--color-secondary-500) 12%, white);
+  --color-secondary-200: color-mix(in oklab, var(--color-secondary-500) 25%, white);
+  --color-secondary-300: color-mix(in oklab, var(--color-secondary-500) 45%, white);
+  --color-secondary-400: color-mix(in oklab, var(--color-secondary-500) 70%, white);
+  --color-secondary-500: #286d03;
+  --color-secondary-600: color-mix(in oklab, var(--color-secondary-500) 85%, black);
+  --color-secondary-700: color-mix(in oklab, var(--color-secondary-500) 70%, black);
+  --color-secondary-800: color-mix(in oklab, var(--color-secondary-500) 55%, black);
+  --color-secondary-900: color-mix(in oklab, var(--color-secondary-500) 40%, black);
+  --color-secondary-950: color-mix(in oklab, var(--color-secondary-500) 25%, black);
+}
+
+@layer base {
+  body {
+    @apply bg-surface font-sans text-ink;
+  }
+
+  :where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid #7C3AED;
+    outline-offset: 2px;
+  }
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  background-color: #1E0F3E;
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.25);
+}
+
+/* Optimus UI custom polish matching TADSxandria admin aesthetic */
+.admin-datatable .p-datatable-thead > tr > th {
+  background-color: #f8fafc;
+  color: #64748b;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-color: #f1f5f9;
+  padding: 0.75rem 1.25rem;
+}
+
+.admin-datatable .p-datatable-tbody > tr > td {
+  border-color: #f1f5f9;
+  padding: 0.875rem 1.25rem;
+  font-size: 0.8125rem;
+}
+
+.admin-datatable .p-paginator {
+  border-top: 1px solid #f1f5f9;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.75rem;
+}
+
+.admin-mobile-drawer.p-drawer {
+  background-color: #1E0F3E;
+  color: #ffffff;
+  border-right: none;
+  width: 16rem;
+}
+
+.admin-mobile-drawer .p-drawer-content {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+/* High contrast mode support for active nav indicator */
+@media (forced-colors: active) {
+  .admin-nav-link[aria-current='page'] {
+    border: 2px solid Highlight;
+    font-weight: 700;
+  }
+}

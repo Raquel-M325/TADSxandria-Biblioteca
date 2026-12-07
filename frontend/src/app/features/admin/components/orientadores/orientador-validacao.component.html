@@ -1,0 +1,213 @@
+<div class="space-y-5">
+  @if (mensagemErro()) {
+    <p-message severity="error" [text]="mensagemErro() ?? ''" />
+  }
+
+  <!-- Row 1: KPI Cards -->
+  <section
+    aria-label="Resumo de validação de orientadores"
+    class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl"
+  >
+    <!-- Solicitações Pendentes -->
+    <div
+      class="bg-[#FFFDF5] rounded-2xl border border-amber-200 shadow-xs p-5 flex items-center justify-between gap-4"
+    >
+      <div>
+        <p class="text-[11px] font-semibold tracking-wider uppercase text-amber-700">
+          SOLICITAÇÕES PENDENTES
+        </p>
+        <p class="text-2xl font-bold text-amber-700 mt-1.5">{{ totalPendentes() }}</p>
+      </div>
+      <div
+        class="w-11 h-11 rounded-xl bg-amber-100/80 text-amber-600 flex items-center justify-center shrink-0"
+        aria-hidden="true"
+      >
+        <i class="pi pi-clock text-lg"></i>
+      </div>
+    </div>
+
+    <!-- Orientadores Validados -->
+    <div
+      class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5 flex items-center justify-between gap-4"
+    >
+      <div>
+        <p class="text-[11px] font-semibold tracking-wider uppercase text-slate-500">
+          ORIENTADORES VALIDADOS
+        </p>
+        <p class="text-2xl font-bold text-slate-900 mt-1.5">{{ totalValidados() }}</p>
+      </div>
+      <div
+        class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0"
+        aria-hidden="true"
+      >
+        <i class="pi pi-verified text-lg"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- Row 2: Search & Filter Card -->
+  <section class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-4 sm:p-5 space-y-4">
+    <div class="flex flex-col md:flex-row items-stretch md:items-center gap-3">
+      <p-iconfield class="flex-1">
+        <p-inputicon class="pi pi-search" />
+        <input
+          pInputText
+          type="search"
+          [value]="termoBusca()"
+          (input)="aoBuscar($event)"
+          placeholder="Buscar por nome, e-mail, login ou matrícula..."
+          aria-label="Buscar orientador por nome, e-mail, login ou matrícula"
+          class="w-full"
+        />
+      </p-iconfield>
+
+      <p-button
+        label="Exportar"
+        icon="pi pi-download"
+        severity="secondary"
+        [outlined]="true"
+        size="small"
+        (onClick)="exportarDados()"
+      />
+    </div>
+
+    <div
+      class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+    >
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span
+          class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500"
+        >
+          <i class="pi pi-filter text-xs text-slate-400" aria-hidden="true"></i>
+          FILTROS:
+        </span>
+
+        <p-select
+          [options]="opcoesSituacao"
+          optionLabel="label"
+          optionValue="value"
+          [ngModel]="filtroSituacao()"
+          (ngModelChange)="filtroSituacao.set($event)"
+          size="small"
+          ariaLabel="Filtrar por situação"
+        />
+      </div>
+
+      <p-button
+        label="Limpar filtros"
+        [link]="true"
+        size="small"
+        (onClick)="limparFiltros()"
+      />
+    </div>
+  </section>
+
+  <!-- Row 3: Orientadores Table Card (Optimus UI Table) -->
+  <section class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+    <div class="p-5">
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <h2 id="orientadores-titulo" class="text-sm font-bold text-slate-900">
+          Validação de Orientadores
+        </h2>
+        <p-tag
+          [value]="registrosFiltrados().length + ' encontrados'"
+          severity="secondary"
+          [rounded]="true"
+        />
+      </div>
+      <p class="text-[11px] text-slate-400 mt-1">
+        Apenas orientadores já validados e usuários com solicitação ativa de validação.
+      </p>
+    </div>
+
+    <p-table
+      [value]="registrosFiltrados()"
+      [loading]="carregando()"
+      [paginator]="true"
+      [rows]="8"
+      [rowsPerPageOptions]="[8, 16, 32]"
+      [showCurrentPageReport]="true"
+      currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} registros"
+      styleClass="admin-datatable"
+      [tableStyle]="{ 'min-width': '46rem' }"
+    >
+      <ng-template #header>
+        <tr>
+          <th pSortableColumn="nome" scope="col">
+            Nome do Usuário <p-sortIcon field="nome" />
+          </th>
+          <th pSortableColumn="matricula" scope="col">
+            Matrícula <p-sortIcon field="matricula" />
+          </th>
+          <th pSortableColumn="email" scope="col">
+            E-mail <p-sortIcon field="email" />
+          </th>
+          <th scope="col">Situação</th>
+          <th scope="col" class="text-right">Ações</th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-usuario>
+        <tr>
+          <td>
+            <p class="font-semibold text-slate-900">{{ usuario.nome || usuario.email }}</p>
+            @if (usuario.login) {
+              <p class="text-[11px] text-slate-400 mt-0.5">&#64;{{ usuario.login }}</p>
+            }
+          </td>
+          <td>
+            @if (usuario.matricula) {
+              <span
+                class="inline-block px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 text-[11px] font-medium text-slate-600 tabular-nums"
+              >
+                {{ usuario.matricula }}
+              </span>
+            } @else {
+              <span class="text-slate-400">&mdash;</span>
+            }
+          </td>
+          <td class="text-slate-600">{{ usuario.email }}</td>
+          <td>
+            @if (usuario.pendente_aprovacao_orientador) {
+              <p-tag value="Pendente" icon="pi pi-clock" severity="warn" [rounded]="true" />
+            } @else {
+              <p-tag value="Validado" icon="pi pi-check" severity="success" [rounded]="true" />
+            }
+          </td>
+          <td>
+            <div class="flex items-center justify-end gap-1.5">
+              @if (usuario.pendente_aprovacao_orientador) {
+                <p-button
+                  label="Validar"
+                  icon="pi pi-check"
+                  severity="warn"
+                  size="small"
+                  (onClick)="validarOrientador(usuario)"
+                  [ariaLabel]="'Validar orientador ' + (usuario.nome || usuario.email)"
+                />
+                <p-button
+                  label="Recusar"
+                  severity="danger"
+                  [outlined]="true"
+                  size="small"
+                  (onClick)="confirmarRecusa(usuario)"
+                  [ariaLabel]="
+                    'Recusar solicitação de orientador de ' + (usuario.nome || usuario.email)
+                  "
+                />
+              } @else {
+                <span class="text-slate-400">&mdash;</span>
+              }
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template #emptymessage>
+        <tr>
+          <td colspan="5" class="py-8 text-center text-slate-400">
+            Nenhum orientador validado ou solicitação pendente encontrada.
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </section>
+</div>

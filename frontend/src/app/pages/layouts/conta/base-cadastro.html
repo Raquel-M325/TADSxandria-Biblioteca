@@ -1,0 +1,42 @@
+<section class="min-h-screen">
+    <div class="flex flex-col lg:flex-row min-h-screen font-exo overflow-x-hidden">
+        <!-- LADO ESQUERDO -->
+        <div class="w-full lg:w-1/2 flex flex-col justify-between p-6 md:p-8 bg-gradient-to-b from-[#5E0DD3] to-[#BF79D7] relative">
+
+            <header class="pl-2 md:pl-8">
+
+                <figure>
+                    <a href="/">
+                        <img src="/imgs/seta_voltar.svg" class="w-10 h-10 md:w-12 md:h-12">
+                    </a>
+                </figure>
+
+                <img src="/imgs/torre.svg" class="w-[272px] h-48 pr-40 object-contain object-left">
+
+                <h1 class="font-share font-bold text-3xl sm:text-4xl lg:text-[50px] text-white mt-8 md:mt-10">
+                    BEM-VINDO(A) <br><br>
+                    FAÇA SEU LOGIN <br>
+                    OU CADASTRE-SE
+                </h1>
+
+            </header>
+
+            <footer class="pl-2 md:pl-8 mt-10 md:mt-0">
+                <p class="font-orbitron font-semibold text-white">
+                    TADSXANDRIA BIBLIOTECA
+                </p>
+            </footer>
+
+        </div>
+
+        <!-- LADO DIREITO -->
+        <div class="w-full lg:w-1/2 flex items-center justify-center p-4 md:p-6 bg-gradient-to-b from-[#5E0DD3] to-[#BF79D7] relative">
+
+            <section class="w-full max-w-[500px] flex items-center justify-center border border-gray-500 bg-white px-6 py-8 rounded-3xl shadow-md">
+                <router-outlet></router-outlet>
+            </section>
+
+        </div>
+
+    </div>
+</section>

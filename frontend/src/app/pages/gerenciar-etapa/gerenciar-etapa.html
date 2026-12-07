@@ -1,0 +1,151 @@
+<div class=" flex min-h-screen w-full gap-x-45 bg-[#FEFEF9]">
+    <div class="flex min-h-screen">
+        <app-painel-usuario
+            [paginaAtiva]="'projetos'"
+            (itemSelecionado)="aoSelecionarItem($event)"
+        />
+
+        <main class="flex-1 p-6">
+            <!-- Conteúdo da tela -->
+        </main>
+    </div>
+    <main class="flex-1 min-w-0 max-w-200 px-6 py-6">
+        <app-migalha-de-pao [caminho]="[
+        { label: 'Painel de usuário' },
+        { label: 'Gerenciar Projetos'} ]" class="font-exo2 font-bold">
+      </app-migalha-de-pao>
+        <app-caixa-central titulo="Gerenciar Projetos">
+
+            <!-- <p>Conteúdo da tela de submissão.</p> -->
+
+            <!-- <app-input inputId="titulo" label="Título" placeholder="Digite o título do projeto"/>
+            <app-input inputId="plataforma" label="Plataforma" placeholder="Digite o título do projeto"/>
+            <app-input inputId="datacriacao" label="Data de Criação" placeholder="Digite o título do projeto"/>
+            <app-input inputId="colaboradores" label="Colaboradores" placeholder="Digite o título do projeto"/>
+            <app-input inputId="orientador" label="Orientador" placeholder="Digite o título do projeto"/>
+            <app-input inputId="categoria" label="Categoria" placeholder="Digite o título do projeto"/>
+            <app-input inputId="descricao" label="Descrição" placeholder="Digite o título do projeto"/> -->
+            
+
+            <form class="grid grid-cols-1 md:grid-cols-2 gap-x-9 gap-y-5"
+                (ngSubmit)="salvarAlteracoes()">
+
+                <!-- Título -->
+                <div class="col-span-1 md:col-span-2">
+                    <app-input inputId="complementar" label="Descrição complementar" placeholder="Digite o título do projeto"/>
+                </div>
+
+                <!-- Plataforma -->
+                <div>
+                    <app-input inputId="status" label="Status" tipoCampo="select" [opcoes]="status" placeholder="Selecione um status"/>
+                </div>
+
+                <!-- Data de criação -->
+               <div>
+                    <app-input
+                        inputId="fase"
+                        label="Fase"
+                        tipoCampo="select"
+                        [opcoes]="fase"
+                        [(valor)]="faseSelecionada"
+                        placeholder="Selecione uma fase"
+                    />
+                </div>
+
+                
+                <!-- Mídia -->
+                <div>
+                    <app-input inputId="midias" label="Mídias" tipoCampo="file" formatosAceitos="image/*,video/*,audio/*" placeholder="Envie uma mídia"/>
+                </div>
+
+                <!-- Mídia -->
+                <div>
+                    <app-input inputId="documento" label="Documentos" tipoCampo="file" formatosAceitos=".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt" placeholder="Envie um documento"/>
+                </div>
+                
+                <!-- Data de Finalização -->
+                <div>
+                    <app-input inputId="datafinalizacao" label="Data de Finalização" tipoCampo="date" placeholder="DD/MM/AAAA"/>
+                </div>
+
+                <div>
+                    <app-input
+                    inputId="tecnologias"
+                    label="Tecnologias"
+                    tipoCampo="select"
+                    [opcoes]="tecnologias()"
+                    [multiplo]="true"
+                    [(valor)]="tecnologiasSelecionadas"
+                    placeholder="Selecione as tecnologias"
+                    />
+                </div>
+
+                <!-- Orientador -->
+                <div>
+                    <app-input
+                    inputId="orientadoretapa"
+                    label="Orientador da Etapa"
+                    tipoCampo="select"
+                    [opcoes]="orientadoresOpcoes()"
+                    [(valor)]="orientadorEtapa"
+                    placeholder="Selecione o orientador"
+                    />
+
+                    <div class="flex flex-col gap-2">
+                        <label class="font-exo2 font-semibold text-[#8000FF]">
+                        Transferir Orientação
+                        </label>
+
+                        <button
+                        type="button"
+                        (click)="irParaTransferencia()"
+                        class="w-full flex items-center justify-between
+                                border border-[#8000FF] rounded-lg
+                                px-3 py-3
+                                text-gray-600
+                                hover:bg-purple-50 hover:border-purple-700
+                                transition-colors duration-200"
+                        >
+                        <span>Selecionar novo orientador</span>
+
+                        <i class="pi pi-arrow-right text-[#8000FF]"></i>
+                        </button>
+                    </div>
+                </div>
+                    
+                <div>
+                    <!-- Repositório -->
+                    <app-input
+                    inputId="repositorio"
+                    label="Repositório"
+                    [(valor)]="repositorio"
+                    placeholder="Insira o link do repositório"
+                    />
+                </div>
+                    
+
+                <!-- Botões -->
+                <div class="col-span-1 md:col-span-2 flex justify-between items-center mt-10 mb-3">
+
+                    <app-cancelar></app-cancelar>
+
+                    <app-voltar-etapa
+                    [projetoId]="projetoId"
+                    [etapaId]="etapaId"
+                    />
+
+                    <app-salvar-alteracoes
+                    [carregando]="carregando()"
+                    [sucesso]="sucesso()"/>
+                        
+                    
+                </div>
+
+            </form>
+
+        </app-caixa-central>
+    </main>
+</div>
+
+
+<script src="https://cdn.tailwindcss.com"></script>

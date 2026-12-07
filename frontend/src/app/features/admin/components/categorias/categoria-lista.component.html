@@ -1,0 +1,215 @@
+<div class="space-y-5">
+  @if (erro()) {
+    <p-message severity="error" [text]="erro() ?? ''" />
+  }
+
+  <!-- Row 1: KPI Card -->
+  <section aria-label="Resumo de categorias" class="max-w-xs">
+    <div
+      class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5 flex items-center justify-between gap-4"
+    >
+      <div>
+        <p class="text-[11px] font-semibold tracking-wider uppercase text-slate-500">
+          TOTAL DE CATEGORIAS
+        </p>
+        <p class="text-2xl font-bold text-slate-900 mt-1.5">{{ categorias().length }}</p>
+      </div>
+      <div
+        class="w-11 h-11 rounded-xl bg-purple-50 text-[#7C3AED] flex items-center justify-center shrink-0"
+        aria-hidden="true"
+      >
+        <i class="pi pi-tags text-lg"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- Row 2: Search & Action Bar -->
+  <section class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-4 sm:p-5">
+    <div class="flex flex-col md:flex-row items-stretch md:items-center gap-3">
+      <p-iconfield class="flex-1">
+        <p-inputicon class="pi pi-search" />
+        <input
+          pInputText
+          type="search"
+          [value]="termoBusca()"
+          (input)="aoBuscar($event)"
+          placeholder="Buscar categoria por nome..."
+          aria-label="Buscar categoria por nome"
+          class="w-full"
+        />
+      </p-iconfield>
+
+      <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+        <p-button
+          label="Exportar CSV"
+          icon="pi pi-download"
+          severity="secondary"
+          [outlined]="true"
+          size="small"
+          (onClick)="exportarCsvCategorias()"
+        />
+        <p-button
+          label="Nova Categoria"
+          icon="pi pi-plus"
+          size="small"
+          (onClick)="abrirModalCriacao()"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Row 3: Categories Table Card (Optimus UI Table) -->
+  <section class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+    <div class="p-5">
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <h2 id="categorias-titulo" class="text-sm font-bold text-slate-900">
+          Categorias de Projetos
+        </h2>
+        <p-tag
+          [value]="categoriasFiltradas().length + ' encontradas'"
+          severity="secondary"
+          [rounded]="true"
+        />
+      </div>
+      <p class="text-[11px] text-slate-400 mt-1">
+        Adicione, altere ou remova categorias e visualize seus vínculos com projetos acadêmicos.
+      </p>
+    </div>
+
+    <p-table
+      [value]="categoriasFiltradas()"
+      [loading]="carregando()"
+      [paginator]="true"
+      [rows]="8"
+      [rowsPerPageOptions]="[8, 16, 32]"
+      [showCurrentPageReport]="true"
+      currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} categorias"
+      styleClass="admin-datatable"
+      [tableStyle]="{ 'min-width': '48rem' }"
+    >
+      <ng-template #header>
+        <tr>
+          <th pSortableColumn="nome" scope="col">
+            Nome da Categoria <p-sortIcon field="nome" />
+          </th>
+          <th pSortableColumn="principais" scope="col" class="text-center">
+            Categoria Principal <p-sortIcon field="principais" />
+          </th>
+          <th pSortableColumn="secundarias" scope="col" class="text-center">
+            Categoria Secundária <p-sortIcon field="secundarias" />
+          </th>
+          <th pSortableColumn="totalVinculos" scope="col" class="text-center">
+            Total de Vínculos <p-sortIcon field="totalVinculos" />
+          </th>
+          <th scope="col" class="text-right">Ações</th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-cat>
+        <tr>
+          <td>
+            <div class="flex items-center gap-3">
+              <div
+                class="w-9 h-9 rounded-xl bg-purple-50 text-[#7C3AED] flex items-center justify-center shrink-0"
+                aria-hidden="true"
+              >
+                <i class="pi pi-tag text-sm"></i>
+              </div>
+              <div>
+                <p class="font-semibold text-slate-900">{{ cat.nome }}</p>
+                <p class="text-[11px] text-slate-400">ID: #{{ cat.id }}</p>
+              </div>
+            </div>
+          </td>
+          <td class="text-center">
+            <span
+              class="inline-flex items-center justify-center min-w-[44px] px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-semibold text-[11px]"
+            >
+              {{ cat.principais }}
+            </span>
+          </td>
+          <td class="text-center">
+            <span
+              class="inline-flex items-center justify-center min-w-[40px] px-2.5 py-1 rounded-lg bg-purple-50 text-[#7C3AED] font-semibold text-[11px]"
+            >
+              {{ cat.secundarias }}
+            </span>
+          </td>
+          <td class="text-center font-bold text-slate-800">{{ cat.totalVinculos }}</td>
+          <td>
+            <div class="flex items-center justify-end gap-1.5">
+              <p-button
+                icon="pi pi-pencil"
+                severity="secondary"
+                [outlined]="true"
+                size="small"
+                (onClick)="abrirModalEdicao(cat)"
+                [ariaLabel]="'Editar categoria ' + cat.nome"
+              />
+              <p-button
+                icon="pi pi-trash"
+                severity="danger"
+                [outlined]="true"
+                size="small"
+                (onClick)="confirmarExclusao(cat)"
+                [ariaLabel]="'Excluir categoria ' + cat.nome"
+              />
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template #emptymessage>
+        <tr>
+          <td colspan="5" class="py-8 text-center text-slate-400">
+            Nenhuma categoria cadastrada.
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </section>
+</div>
+
+<!-- Optimus UI Dialog: Criar / Editar Categoria -->
+<p-dialog
+  [visible]="modalFormularioVisivel()"
+  (visibleChange)="modalFormularioVisivel.set($event)"
+  [modal]="true"
+  [dismissableMask]="true"
+  [draggable]="false"
+  [style]="{ width: 'min(92vw, 30rem)' }"
+  [header]="categoriaEmEdicao() ? 'Editar Categoria' : 'Nova Categoria'"
+>
+  <form (submit)="salvarCategoria($event)" class="space-y-4">
+    @if (erroFormulario()) {
+      <p-message severity="error" [text]="erroFormulario() ?? ''" />
+    }
+
+    <div>
+      <label for="categoria-admin-nome" class="block text-xs font-semibold text-slate-700 mb-1">
+        Nome da categoria *
+      </label>
+      <input
+        pInputText
+        id="categoria-admin-nome"
+        type="text"
+        required
+        maxlength="100"
+        [value]="formNome()"
+        (input)="aoAlterarNome($event)"
+        placeholder="Ex.: Inteligência Artificial"
+        class="w-full"
+      />
+    </div>
+
+    <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+      <p-button
+        type="button"
+        label="Cancelar"
+        severity="secondary"
+        [outlined]="true"
+        size="small"
+        (onClick)="modalFormularioVisivel.set(false)"
+      />
+      <p-button type="submit" label="Salvar" size="small" />
+    </div>
+  </form>
+</p-dialog>
